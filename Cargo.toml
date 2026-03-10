@@ -1,0 +1,28 @@
+[package]
+name = "game"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+# Run with: cargo run --features server
+server = [
+    "bevy/multi_threaded",
+    "bevy/bevy_scene",
+    "bevy/bevy_core_pipeline", # only if you need render-graph logic server-side
+]
+
+# Run with: cargo run --features client
+client = [
+    "bevy/default",
+]
+
+[dependencies]
+bevy = { version = "0.15", default-features = false }
+
+# Faster compilation for iterating on game logic
+[profile.dev]
+opt-level = 1
+
+# Full optimization for dependencies (Bevy, etc.) even in dev
+[profile.dev.package."*"]
+opt-level = 3
